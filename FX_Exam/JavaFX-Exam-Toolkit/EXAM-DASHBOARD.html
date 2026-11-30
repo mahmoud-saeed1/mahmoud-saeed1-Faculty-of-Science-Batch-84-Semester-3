@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الامتحان العملي | JavaFX Exam Toolkit</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #a855f7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --code-bg: #090d16;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0369a1);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #bae6fd;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    /* Search & Filter Bar */
+    .search-section {
+      background: var(--card-bg);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 260px;
+      padding: 12px 16px;
+      background: #0b1120;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #334155;
+      color: white;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    /* Folders Quick Links */
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .folder-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 12px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .folder-card:hover {
+      border-color: var(--primary);
+      background: #253349;
+      transform: translateY(-2px);
+    }
+
+    .folder-icon { font-size: 20px; }
+    .folder-name { font-weight: 600; font-size: 13px; }
+
+    /* Snippet Cards */
+    .snippet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .snippet-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .snippet-header {
+      padding: 12px 18px;
+      background: #182234;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .snippet-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .snippet-id {
+      background: var(--primary);
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .snippet-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover { background: #1d4ed8; }
+    .copy-btn.copied {
+      background: var(--success);
+      color: #0f172a;
+    }
+
+    .snippet-desc {
+      padding: 12px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid #222f44;
+      background: #151d2c;
+    }
+
+    /* LTR Code Box */
+    .code-container {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      padding: 14px 18px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+
+    .code-keyword { color: #f43f5e; font-weight: bold; }
+    .code-type { color: #38bdf8; }
+    .code-string { color: #a3e635; }
+    .code-comment { color: #64748b; font-style: italic; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--success);
+      color: #0f172a;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚡ لوحة التحكم الذكية لامتحان JavaFX العملي</h1>
+    <p>كل الأكواد الجاهزة للنسخ بضغطة زر واحدة مع بحث سريع وروابط مباشرة للمجلدات</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Folders Grid -->
+    <h3 style="margin-bottom: 10px; font-size: 16px; color: var(--primary);">📁 افتح مجلدات التولكيت مباشرة:</h3>
+    <div class="folders-grid">
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/00-START-HERE" class="folder-card">
+        <span class="folder-icon">🚀</span>
+        <span class="folder-name">00-START-HERE</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/01-UI-AND-STAGE" class="folder-card">
+        <span class="folder-icon">🖥️</span>
+        <span class="folder-name">01-UI-AND-STAGE</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/02-CONTROLS" class="folder-card">
+        <span class="folder-icon">🔘</span>
+        <span class="folder-name">02-CONTROLS</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/03-EVENTS-AND-ACTIONS" class="folder-card">
+        <span class="folder-icon">⚡</span>
+        <span class="folder-name">03-EVENTS-AND-ACTIONS</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/04-LAYOUTS" class="folder-card">
+        <span class="folder-icon">📐</span>
+        <span class="folder-name">04-LAYOUTS</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/06-DIALOGS-AND-ALERTS" class="folder-card">
+        <span class="folder-icon">🔔</span>
+        <span class="folder-name">06-DIALOGS-AND-ALERTS</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/09-COMPLETE-EXAMPLES" class="folder-card">
+        <span class="folder-icon">📦</span>
+        <span class="folder-name">09-COMPLETE-EXAMPLES</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/10-QUICK-REFERENCE" class="folder-card">
+        <span class="folder-icon">📑</span>
+        <span class="folder-name">10-QUICK-REFERENCE</span>
+      </a>
+      <a href="file:///E:/GoGo/FX_Exam/JavaFX-Exam-Toolkit/11-EXPECTED-EXAM-QUESTIONS" class="folder-card">
+        <span class="folder-icon">🎯</span>
+        <span class="folder-name">11-EXPECTED-EXAM-QUESTIONS</span>
+      </a>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 اكتب ما تبحث عنه (مثلاً: GridPane, Alert, Math, Radio, Login)..." oninput="filterSnippets()">
+      <button class="copy-btn" onclick="copyMasterImports()" style="background: #0284c7;">📦 نسخ حزمة كل الـ Imports بضغطة زر</button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="setTab('all')">الكل (All)</button>
+      <button class="tab-btn" onclick="setTab('ui')">الشاشة والنافذة (Stage & Scene)</button>
+      <button class="tab-btn" onclick="setTab('controls')">عناصر التحكم (Controls)</button>
+      <button class="tab-btn" onclick="setTab('layouts')">التخطيطات (GridPane & VBox)</button>
+      <button class="tab-btn" onclick="setTab('events')">الأحداث والحسابات (Events & Math)</button>
+      <button class="tab-btn" onclick="setTab('alerts')">التنبيهات (Alerts)</button>
+      <button class="tab-btn" onclick="setTab('questions')">بنك الأسئلة (Exam Questions)</button>
+    </div>
+
+    <!-- Snippets Feed -->
+    <div id="snippetsContainer" class="snippet-grid">
+      <!-- Generated via JS below -->
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">✓ تم نسخ الكود بنجاح إلى الحافظة!</div>
+
+  <script>
+    const snippets = [
+      {
+        id: "UI-APP-01",
+        category: "ui",
+        title: "الهيكل الأساسي لكلاس التطبيق (Application Blueprint)",
+        desc: "الكلاس الكامل مع وراثة Application ودالة start ودالة main مع launch.",
+        code: `package myexam;
+
+import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.layout.GridPane;
+
+public class MyExamApp extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        GridPane root = new GridPane();
+        Scene scene = new Scene(root, 700, 500);
+        primaryStage.setTitle("Exam Window");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}`
+      },
+      {
+        id: "UI-STAGE-01",
+        category: "ui",
+        title: "ضبط المشهد والمسرح وإظهار النافذة (Stage & Scene Display)",
+        desc: "ربط الحاوية بالمشهد وتحديد العرض والارتفاع والعنوان واستدعاء show.",
+        code: `Scene scene = new Scene(rootLayout, 800, 600);
+primaryStage.setTitle("Application Title");
+primaryStage.setScene(scene);
+primaryStage.show();`
+      },
+      {
+        id: "CTRL-LABEL-01",
+        category: "controls",
+        title: "إنشاء وتعديل النصوص (Label)",
+        desc: "عرض نصوص ثابتة أو تخصيص لابل لعرض علامة استفهام أو النتيجة.",
+        code: `Label nameLabel = new Label("Username:");
+Label resultLabel = new Label("?");
+// resultLabel.setText("النتيجة الجديدة");`
+      },
+      {
+        id: "CTRL-TEXT-01",
+        category: "controls",
+        title: "حقل الإدخال وقفل التعديل (TextField)",
+        desc: "حقل قراءة المدخلات النصية ومسحها أو قفل التعديل عليها لعرض النتيجة.",
+        code: `TextField inputTextField = new TextField();
+// inputTextField.setPromptText("Enter here...");
+// inputTextField.setEditable(false); // لقفل التعديل اليدوي`
+      },
+      {
+        id: "CTRL-PASS-01",
+        category: "controls",
+        title: "حقل كلمة المرور المشفرة (PasswordField)",
+        desc: "حقل إخفاء حروف كلمة المرور وتشفيرها بنقاط سوداء.",
+        code: `PasswordField passwordField = new PasswordField();
+// passwordField.clear();`
+      },
+      {
+        id: "CTRL-BTN-01",
+        category: "controls",
+        title: "إنشاء الأزرار التفاعلية (Button)",
+        desc: "زر الضغط لتنفيذ العمليات.",
+        code: `Button submitButton = new Button("Submit");`
+      },
+      {
+        id: "CTRL-RADIO-01",
+        category: "controls",
+        title: "أزرار الراديو ومجموعة ToggleGroup",
+        desc: "خيار واحد فقط لا يقبل التكرار (مثل: ذكر / أنثى) مع ToggleGroup.",
+        code: `RadioButton maleRadio = new RadioButton("male");
+RadioButton femaleRadio = new RadioButton("female");
+ToggleGroup genderGroup = new ToggleGroup();
+maleRadio.setToggleGroup(genderGroup);
+femaleRadio.setToggleGroup(genderGroup);
+maleRadio.setSelected(true);`
+      },
+      {
+        id: "CTRL-CHECK-01",
+        category: "controls",
+        title: "مربع الاختيار (CheckBox)",
+        desc: "مربع الموافقة على الشروط وفحص هل هو محدد.",
+        code: `CheckBox agreeCheckBox = new CheckBox("I Agree...");
+// boolean isAgreed = agreeCheckBox.isSelected();`
+      },
+      {
+        id: "CTRL-DATE-01",
+        category: "controls",
+        title: "منتقي التاريخ (DatePicker)",
+        desc: "اختيار تاريخ من تقويم مع نص توضيحي للصيغة.",
+        code: `DatePicker datepicker = new DatePicker();
+datepicker.setPromptText("mm/dd/yy");`
+      },
+      {
+        id: "LAY-GRID-01",
+        category: "layouts",
+        title: "إعداد شبكة الـ GridPane والمسافات والمحاذاة",
+        desc: "الحاوية الرئيسية الأهم بمسافات Hgap و Vgap ومحاذاة بالمنتصف.",
+        code: `GridPane gridpane = new GridPane();
+gridpane.setHgap(15);
+gridpane.setVgap(15);
+gridpane.setAlignment(Pos.CENTER);
+gridpane.setPadding(Insets.EMPTY);
+
+// gridpane.add(عنصر, عمود, صف);
+// gridpane.add(nameLabel, 0, 0);
+// gridpane.add(nameField, 1, 0);`
+      },
+      {
+        id: "LAY-SPAN-01",
+        category: "layouts",
+        title: "دمج الأعمدة في GridPane (Colspan)",
+        desc: "جعل عنوان أو زرار يمتد على عمودين أو أكثر.",
+        code: `// الصيغة: gridpane.add(العنصر, عمود, صف, عدد_الأعمدة, عدد_الصفوف);
+gridpane.add(titleLabel, 0, 0, 2, 1);`
+      },
+      {
+        id: "LAY-VBOX-01",
+        category: "layouts",
+        title: "التخطيط العمودي (VBox)",
+        desc: "رص حاويتين أو عناصر تحت بعضها رأسياً.",
+        code: `VBox vbox = new VBox(c, sq);
+vbox.setPadding(Insets.EMPTY);`
+      },
+      {
+        id: "LAY-FLOW-01",
+        category: "layouts",
+        title: "التخطيط المتدفق (FlowPane)",
+        desc: "تجميع شبكتين أو حاويات بجوار بعضها انسيابياً.",
+        code: `FlowPane flow = new FlowPane(gridpane, vbox);
+Scene scene = new Scene(flow, 900, 600);`
+      },
+      {
+        id: "EVT-SUBMIT-01",
+        category: "events",
+        title: "حدث القراءة والترحيب وقفل الحقل (Submit Action)",
+        desc: "قراءة النص وإظهار ترحيب وقفل حقل النتيجة لمنع تعديله.",
+        code: `SubmitButton.setOnAction(e -> {
+    String name = NameTextField.getText();
+    ResultTextField.setText("welcome " + name);
+    ResultTextField.setEditable(false);
+});`
+      },
+      {
+        id: "EVT-CLEAR-01",
+        category: "events",
+        title: "حدث تفريغ الحقول ومسح الشاشة (Clear Action)",
+        desc: "مسح كافة الحقول وإعادتها فارغة بنقرة زر.",
+        code: `ClearButton.setOnAction(e -> {
+    NameTextField.clear();
+    PasswordField.clear();
+    ResultTextField.clear();
+});`
+      },
+      {
+        id: "EVT-VALID-01",
+        category: "events",
+        title: "التحقق من صحة الدخول وإظهار الـ Alert (Validation)",
+        desc: "فحص تطابق البيانات وعرض نافذة النجاح أو نافذة الخطأ.",
+        code: `signinButton.setOnAction(e -> {
+    if (emailTextField.getText().equals("nour") && passPasswordField.getText().equals("123")) {
+        alertvalid.show();
+    } else {
+        inalertvalid.show();
+    }
+});`
+      },
+      {
+        id: "EVT-MATH-01",
+        category: "events",
+        title: "العمليات الحسابية و Math.PI (Geometry Calculations)",
+        desc: "تحويل النصوص لأرقام وحساب المساحة والمحيط للمستطيل والدائرة والمربع.",
+        code: `// حساب مساحة المستطيل
+RAB.setOnAction(event -> {
+    int w = Integer.parseInt(widthField.getText());
+    int h = Integer.parseInt(hField.getText());
+    int RA = h * w;
+    rectarearesult.setText(RA + "");
+});
+
+// حساب الدائرة مع Math.PI
+AB.setOnAction(event -> {
+    int R = Integer.parseInt(r.getText());
+    double CA = Math.PI * R * R;
+    arearesult.setText(String.format("%.2f", CA));
+});`
+      },
+      {
+        id: "DLG-INFO-01",
+        category: "alerts",
+        title: "نافذة تنبيه المعلومات والنجاح (Information Alert)",
+        desc: "رسالة منبثقة زرقاء لإعلام المستخدم بنجاح العملية.",
+        code: `Alert alertvalid = new Alert(Alert.AlertType.INFORMATION);
+alertvalid.setTitle("signin");
+alertvalid.setContentText("Valid");
+alertvalid.show();`
+      },
+      {
+        id: "DLG-ERR-01",
+        category: "alerts",
+        title: "نافذة تنبيه الخطأ (Error Alert)",
+        desc: "رسالة منبثقة حمراء لتنبيه المستخدم بالخطأ.",
+        code: `Alert inalertvalid = new Alert(Alert.AlertType.ERROR);
+inalertvalid.setTitle("signin");
+inalertvalid.setContentText("Invalid");
+inalertvalid.show();`
+      },
+      {
+        id: "STYLE-INLINE-01",
+        category: "ui",
+        title: "التنسيق السريع المباشر (setStyle)",
+        desc: "تلوين الأزرار وتكبير الخطوط بدون ملف CSS خارجي.",
+        code: `SubmitButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;");
+ClearButton.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+resultLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #2980b9; -fx-font-weight: bold;");`
+      }
+    ];
+
+    let currentTab = 'all';
+
+    function renderSnippets(list) {
+      const container = document.getElementById('snippetsContainer');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted);">لا توجد نتائج تطابق بحثك.</div>';
+        return;
+      }
+
+      list.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'snippet-card';
+        card.innerHTML = `
+          <div class="snippet-header">
+            <div class="snippet-title-group">
+              <span class="snippet-id">[${s.id}]</span>
+              <span class="snippet-title">${s.title}</span>
+            </div>
+            <button class="copy-btn" onclick="copySnippetCode(this, \`${escapeJs(s.code)}\`)">
+              <span>📋 نسخ الكود</span>
+            </button>
+          </div>
+          <div class="snippet-desc">${s.desc}</div>
+          <div class="code-container">${escapeHtml(s.code)}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeJs(text) {
+      return text.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\\$/g, "\\$");
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      filterSnippets();
+    }
+
+    function filterSnippets() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      let filtered = snippets;
+
+      if (currentTab !== 'all') {
+        filtered = filtered.filter(s => s.category === currentTab);
+      }
+
+      if (query) {
+        filtered = filtered.filter(s => 
+          s.id.toLowerCase().includes(query) ||
+          s.title.toLowerCase().includes(query) ||
+          s.desc.toLowerCase().includes(query) ||
+          s.code.toLowerCase().includes(query)
+        );
+      }
+
+      renderSnippets(filtered);
+    }
+
+    function copySnippetCode(btn, code) {
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span>✓ تم النسخ!</span>';
+        btn.classList.add('copied');
+        showToast("✓ تم نسخ الكود إلى الحافظة بنجاح!");
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function copyMasterImports() {
+      const masterImports = `import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.geometry.Pos;
+import javafx.geometry.Insets;
+import javafx.event.ActionEvent;`;
+      navigator.clipboard.writeText(masterImports).then(() => {
+        showToast("✓ تم نسخ حزمة كل الـ Imports كاملة!");
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Initial render
+    renderSnippets(snippets);
+  </script>
+</body>
+</html>

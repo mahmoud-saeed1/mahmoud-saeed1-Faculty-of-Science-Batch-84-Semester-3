@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Dedicated Contact Page Styles (contact.css)
+   Based on Lab 3 (Form controls, inputs, radio buttons, submit)
+   ========================================================================== */
+
+.contact-banner {
+    background-color: #312e81;
+    color: #ffffff;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.contact-banner h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.contact-banner p {
+    color: #c7d2fe;
+    font-size: 15px;
+}
+
+.contact-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Contact Info Column */
+.contact-info {
+    flex: 1 1 300px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.contact-info h3 {
+    color: #1e1b4b;
+    font-size: 20px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #6366f1;
+    padding-bottom: 8px;
+}
+
+.info-item {
+    margin-bottom: 18px;
+}
+
+.info-item h4 {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 4px;
+}
+
+.info-item p {
+    font-size: 15px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Contact Form Column (Lab 3 Standard) */
+.form-container {
+    flex: 2 1 450px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.form-container h2 {
+    color: #1e1b4b;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #6366f1;
+}
+
+/* Radio Button Group (Lab 3 Exercise 1) */
+.radio-group {
+    margin: 15px 0;
+}
+
+.radio-group > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.radio-options {
+    display: flex;
+    gap: 20px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #475569;
+    cursor: pointer;
+}
+
+/* Button Row */
+.button-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    flex: 2;
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #4338ca;
+}
+
+.clear-btn {
+    flex: 1;
+    background-color: #94a3b8;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.clear-btn:hover {
+    background-color: #64748b;
+}
+
+/* Server Response / Alert Message Box */
+.msg-box {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    display: none;
+    font-size: 14px;
+}
+
+.msg-success {
+    background-color: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #065f46;
+}
+
+.msg-error {
+    background-color: #fef2f2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+}

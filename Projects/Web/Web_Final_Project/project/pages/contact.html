@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Inquiries | TechZone</title>
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/contact.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar (Requirement 1 & Requirement 9) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.svg" alt="TechZone Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Home</a></li>
+                <li class="nav-item"><a href="about.html">About Us</a></li>
+                <li class="nav-item"><a href="products.html">Products & Comparison</a></li>
+                <li class="nav-item"><a href="calculator.html">Price Calculator</a></li>
+                <li class="nav-item active"><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="contact-banner">
+        <h1>Contact & Academic Inquiries</h1>
+        <p>Lab 3 Form Integration connected with PHP & MySQL Server-Side Scripting</p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <div class="contact-wrapper">
+            
+            <!-- Campus Contact Info Column -->
+            <div class="contact-info">
+                <h3><img src="../images/icons/location.svg" alt="Location Icon" style="vertical-align: text-bottom; width: 20px; height: 20px; margin-right: 6px;"> Campus Support Desk</h3>
+                <div class="info-item">
+                    <h4>Location:</h4>
+                    <p>Building 4, Computer Science Department, Faculty of Science, Cairo.</p>
+                </div>
+                <div class="info-item">
+                    <h4>Student Support Hotline:</h4>
+                    <p>+20 (02) 2400-8899</p>
+                </div>
+                <div class="info-item">
+                    <h4>Direct Email:</h4>
+                    <p>support@techzone.edu.eg</p>
+                </div>
+                <div class="info-item">
+                    <h4>Lab Working Hours:</h4>
+                    <p>Sunday – Thursday: 9:00 AM – 4:00 PM</p>
+                </div>
+
+                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed #cbd5e1;">
+                    <a href="../php/view_messages.php" style="display: block; text-align: center; background: #0f172a; color: #fff; text-decoration: none; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: bold;">
+                        <img src="../images/icons/folder.svg" alt="Folder Icon" style="vertical-align: text-bottom; width: 16px; height: 16px; margin-right: 6px;"> View All Submitted Messages (Database) →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Form Column (Requirement 10 & Lab 3 Standards) -->
+            <div class="form-container">
+                <h2>Send an Order or Support Request</h2>
+                <p style="color: #64748b; font-size: 13px; margin-bottom: 20px;">
+                    Fill in the form below. Your request will be validated by JavaScript and recorded in our MySQL database via PHP.
+                </p>
+
+                <!-- Client-side Error Box -->
+                <div id="error-box" class="msg-box msg-error"></div>
+
+                <!-- Contact Form (Lab 3 Form Implementation) -->
+                <form id="inquiry-form" action="../php/submit_contact.php" method="POST">
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="full_name">Student / Full Name *</label>
+                            <input type="text" id="full_name" name="full_name" placeholder="e.g. Ahmed Mahmoud" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="student_id">University ID / National ID</label>
+                            <input type="text" id="student_id" name="student_id" placeholder="e.g. 20240188">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="email">University Email *</label>
+                            <input type="email" id="email" name="email" placeholder="name@sci.asu.edu.eg" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="01012345678" required>
+                        </div>
+                    </div>
+
+                    <!-- Category Dropdown (Lab 3 Exercise 1) -->
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="hardware_interest">Hardware of Interest:</label>
+                            <select id="hardware_interest" name="hardware_interest">
+                                <option value="TechZone Pro 16">TechZone Pro 16 Laptop</option>
+                                <option value="TechZone Air 14">TechZone Air 14 Ultrabook</option>
+                                <option value="Developer Accessories">Developer Essentials Kit</option>
+                                <option value="General Question">General Academic Inquiry</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Radio Buttons (Lab 3 Exercise 1 & 2) -->
+                    <div class="radio-group">
+                        <label>Inquiry Classification *</label>
+                        <div class="radio-options">
+                            <label class="radio-label">
+                                <input type="radio" name="inquiry_type" value="New Purchase" checked> New Purchase
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="inquiry_type" value="Warranty Service"> Warranty Service
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="inquiry_type" value="Lab Support"> Lab Software Setup
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Textarea for Details (Lab 3) -->
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="message">Detailed Message / Order Notes *</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Describe your technical requirements or question..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form Buttons (Submit & Reset as in Lab 3) -->
+                    <div class="button-row">
+                        <input type="submit" value="Submit to Database" class="submit-btn">
+                        <input type="reset" value="Clear Form" class="clear-btn">
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="main-footer">
+        <p>© 2026 TechZone Computer Systems. Faculty of Science Academic Project.</p>
+        <div class="footer-links">
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About Us</a> |
+            <a href="products.html">Products</a> |
+            <a href="calculator.html">Price Calculator</a> |
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </footer>
+
+    <!-- Dedicated Page JavaScript (Requirement 7) -->
+    <script src="../js/contact.js"></script>
+</body>
+</html>

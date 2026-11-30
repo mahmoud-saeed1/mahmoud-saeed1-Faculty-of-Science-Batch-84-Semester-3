@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone | Smart Electronics & Computing Store</title>
+    <!-- Common & Dedicated CSS (Requirement 7) -->
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar (Requirement 1 & Requirement 9) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/logo.svg" alt="TechZone Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="index.html">Home</a></li>
+                <li class="nav-item"><a href="pages/about.html">About Us</a></li>
+                <li class="nav-item"><a href="pages/products.html">Products & Comparison</a></li>
+                <li class="nav-item"><a href="pages/calculator.html">Price Calculator</a></li>
+                <li class="nav-item"><a href="pages/contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section (Requirement 8: CSS Animations) -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <!-- Dynamic Date Display (Requirement 6) -->
+            <div class="date-badge" id="current-date">Loading Today's Date...</div>
+            
+            <h1 class="hero-title">Empowering Students & Developers with <span>Premium Computing</span></h1>
+            <p class="hero-subtitle">High-performance laptops, verified components, and dedicated student pricing backed by campus technical support.</p>
+            <a href="#featured" class="hero-btn" id="learn-more-btn">Explore Highlights ↓</a>
+        </div>
+    </section>
+
+    <!-- Main Content Container (Requirement 5: Div Layouts) -->
+    <main class="container">
+        
+        <!-- Core Features Section -->
+        <section>
+            <h2 class="section-title">Why Choose TechZone?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon"><img src="images/icons/laptop.svg" alt="Hardware Icon"></span>
+                    <h3>Lab Certified Hardware</h3>
+                    <p>All machines are benchmarked and verified for university programming labs, NetBeans, and database tools.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon"><img src="images/icons/tag.svg" alt="Discount Icon"></span>
+                    <h3>Special Student Discounts</h3>
+                    <p>Verified student ID cards receive up to 20% discount on laptops, hard drives, and accessories.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon"><img src="images/icons/shield.svg" alt="Warranty Icon"></span>
+                    <h3>2-Year Campus Warranty</h3>
+                    <p>Direct on-site repair and immediate replacement service throughout the academic semester.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section (Requirement 4: Images & Cards) -->
+        <section class="featured-products" id="featured">
+            <h2 class="section-title">Trending Hardware</h2>
+            <div class="product-row">
+                <div class="product-box">
+                    <img src="images/laptop-pro.svg" alt="TechZone Pro 16 Laptop">
+                    <h4>TechZone Pro 16</h4>
+                    <p style="color: #64748b; font-size: 13px; margin-bottom: 8px;">Intel Core i7 • 16GB RAM • 512GB SSD</p>
+                    <div class="product-price">18,500 EGP</div>
+                    <a href="pages/products.html" class="product-link">View Full Specs →</a>
+                </div>
+
+                <div class="product-box">
+                    <img src="images/laptop-air.svg" alt="TechZone Air 14 Ultrabook">
+                    <h4>TechZone Air 14</h4>
+                    <p style="color: #64748b; font-size: 13px; margin-bottom: 8px;">Intel Core i5 • 8GB RAM • 256GB SSD</p>
+                    <div class="product-price">12,200 EGP</div>
+                    <a href="pages/products.html" class="product-link">View Full Specs →</a>
+                </div>
+
+                <div class="product-box">
+                    <img src="images/accessories.svg" alt="Student Tech Accessories">
+                    <h4>Developer Essentials Kit</h4>
+                    <p style="color: #64748b; font-size: 13px; margin-bottom: 8px;">ANC Headphones + Ergonomic Mouse</p>
+                    <div class="product-price">1,850 EGP</div>
+                    <a href="pages/products.html" class="product-link">View Full Specs →</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="main-footer">
+        <p>© 2026 TechZone Computer Systems. Faculty of Science Academic Project.</p>
+        <p>Built with Vanilla HTML5, CSS3, JavaScript, PHP & MySQL (Lab Syllabus Aligned).</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a> |
+            <a href="pages/about.html">About</a> |
+            <a href="pages/products.html">Specs & Compare</a> |
+            <a href="pages/calculator.html">Price Calculator</a> |
+            <a href="pages/contact.html">Contact</a> |
+            <a href="php/view_messages.php">View Inquiries (DB)</a>
+        </div>
+    </footer>
+
+    <!-- Dedicated Page JavaScript (Requirement 7) -->
+    <script src="js/home.js"></script>
+</body>
+</html>

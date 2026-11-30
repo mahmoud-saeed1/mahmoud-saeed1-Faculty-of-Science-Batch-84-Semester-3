@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Technical Comparison | TechZone</title>
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/products.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar (Requirement 1 & Requirement 9) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.svg" alt="TechZone Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Home</a></li>
+                <li class="nav-item"><a href="about.html">About Us</a></li>
+                <li class="nav-item active"><a href="products.html">Products & Comparison</a></li>
+                <li class="nav-item"><a href="calculator.html">Price Calculator</a></li>
+                <li class="nav-item"><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Hardware Catalog & Benchmark Comparison</h1>
+        <p>Explore certified configurations and analyze technical differences side-by-side</p>
+    </section>
+
+    <!-- Main Container (Requirement 5: Both Div and Table layouts) -->
+    <main class="container">
+
+        <!-- Category Filter Buttons (Interactive JS) -->
+        <div style="text-align: center; margin: 25px 0;">
+            <button class="filter-btn active" data-category="all" style="padding: 8px 18px; margin: 0 5px; border-radius: 20px; border: 1px solid #cbd5e1; background: #2563eb; color: #fff; cursor: pointer; font-weight: bold;">All Hardware</button>
+            <button class="filter-btn" data-category="laptops" style="padding: 8px 18px; margin: 0 5px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; font-weight: bold;">Laptops Only</button>
+            <button class="filter-btn" data-category="accessories" style="padding: 8px 18px; margin: 0 5px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; font-weight: bold;">Accessories</button>
+        </div>
+
+        <!-- Product Cards Showcase (Div Layouts) -->
+        <div class="product-showcase">
+            <!-- Card 1: Laptop Pro 16 -->
+            <div class="card" data-category="laptops">
+                <div class="card-img-wrap">
+                    <img src="../images/laptop-pro.svg" alt="TechZone Pro 16">
+                </div>
+                <div class="card-body">
+                    <span class="card-badge badge-blue">Flagship Performance</span>
+                    <h3 class="card-title">TechZone Pro 16</h3>
+                    <p class="card-desc">Designed for heavy AI compilation, virtualization, and multi-threaded Java development.</p>
+                    <div class="card-price">18,500 EGP</div>
+                    <a href="#specs-table" class="card-btn">Compare in Table ↓</a>
+                </div>
+            </div>
+
+            <!-- Card 2: Laptop Air 14 -->
+            <div class="card" data-category="laptops">
+                <div class="card-img-wrap">
+                    <img src="../images/laptop-air.svg" alt="TechZone Air 14">
+                </div>
+                <div class="card-body">
+                    <span class="card-badge badge-green">Ultra-Portable</span>
+                    <h3 class="card-title">TechZone Air 14</h3>
+                    <p class="card-desc">Lightweight aluminum chassis with all-day battery life for campus lectures and library study.</p>
+                    <div class="card-price">12,200 EGP</div>
+                    <a href="#specs-table" class="card-btn">Compare in Table ↓</a>
+                </div>
+            </div>
+
+            <!-- Card 3: Developer Kit Accessories -->
+            <div class="card" data-category="accessories">
+                <div class="card-img-wrap">
+                    <img src="../images/accessories.svg" alt="Accessories Kit">
+                </div>
+                <div class="card-body">
+                    <span class="card-badge badge-amber">Study Essentials</span>
+                    <h3 class="card-title">Developer Essentials Kit</h3>
+                    <p class="card-desc">Noise-cancelling wireless headset, precision optical mouse, and braided USB-C hub.</p>
+                    <div class="card-price">1,850 EGP</div>
+                    <a href="calculator.html" class="card-btn">Calculate Student Discount →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             Technical Comparison Table (Requirement 5 & Lab 2 Standard)
+             Features: <table>, <thead>, <tbody>, <th>, <td>, colspan, rowspan
+             ================================================================ -->
+        <section class="table-wrapper" id="specs-table">
+            <h2 class="table-title"><img src="../images/icons/chart.svg" alt="Chart Icon" style="vertical-align: text-bottom; width: 22px; height: 22px; margin-right: 8px;"> Side-by-Side Model Comparison (Lab 2 Table Standard)</h2>
+            <p style="text-align: center; color: #64748b; font-size: 13px; margin-bottom: 20px;">
+                <em>Click on any row to toggle highlight (JavaScript DOM Interactivity)</em>
+            </p>
+
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Specification Category</th>
+                        <th colspan="2">Official Laptop Configurations</th>
+                        <th rowspan="2">Developer Essentials Kit</th>
+                    </tr>
+                    <tr>
+                        <th>TechZone Pro 16</th>
+                        <th>TechZone Air 14</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-header">Processor (CPU)</td>
+                        <td>Intel Core i7-13700H (14 Cores)</td>
+                        <td>Intel Core i5-13420H (8 Cores)</td>
+                        <td>N/A (Accessory)</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-header">System Memory (RAM)</td>
+                        <td>16 GB DDR5 (Upgradable to 32GB)</td>
+                        <td>8 GB LPDDR5 (On-board)</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-header">Storage Drive</td>
+                        <td>512 GB PCIe 4.0 NVMe SSD</td>
+                        <td>256 GB PCIe NVMe SSD</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-header">Display Size & Resolution</td>
+                        <td>16.0" 2.5K (2560x1600) 120Hz</td>
+                        <td>14.0" FHD+ (1920x1200) IPS</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-header">Battery Capacity & Life</td>
+                        <td>75 Wh (Up to 9 Hours)</td>
+                        <td>54 Wh (Up to 12 Hours)</td>
+                        <td>40 Hours (Headset)</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-header">NetBeans 8.2 & JDK 8 Compatibility</td>
+                        <td><span class="tag-yes"><img src="../images/icons/check.svg" alt="Certified" style="vertical-align: -2px; width: 14px; height: 14px; margin-right: 4px;"> 100% Certified</span></td>
+                        <td><span class="tag-yes"><img src="../images/icons/check.svg" alt="Certified" style="vertical-align: -2px; width: 14px; height: 14px; margin-right: 4px;"> 100% Certified</span></td>
+                        <td><span class="tag-yes"><img src="../images/icons/check.svg" alt="Certified" style="vertical-align: -2px; width: 14px; height: 14px; margin-right: 4px;"> Plug & Play</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-header">Student Base Price</td>
+                        <td><strong>18,500 EGP</strong></td>
+                        <td><strong>12,200 EGP</strong></td>
+                        <td><strong>1,850 EGP</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="main-footer">
+        <p>© 2026 TechZone Computer Systems. Faculty of Science Academic Project.</p>
+        <div class="footer-links">
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About Us</a> |
+            <a href="products.html">Products</a> |
+            <a href="calculator.html">Price Calculator</a> |
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </footer>
+
+    <!-- Dedicated Page JavaScript (Requirement 7) -->
+    <script src="../js/products.js"></script>
+</body>
+</html>

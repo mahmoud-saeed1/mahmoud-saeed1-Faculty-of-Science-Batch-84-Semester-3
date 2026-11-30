@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Price & Discount Calculator | TechZone</title>
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar (Requirement 1 & Requirement 9) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.svg" alt="TechZone Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Home</a></li>
+                <li class="nav-item"><a href="about.html">About Us</a></li>
+                <li class="nav-item"><a href="products.html">Products & Comparison</a></li>
+                <li class="nav-item active"><a href="calculator.html">Price Calculator</a></li>
+                <li class="nav-item"><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="calc-banner">
+        <h1>Interactive Student Price Calculator</h1>
+        <p>Direct Implementation of Lab 6 Dynamic Pricing & Tiered Discount Logic</p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Calculator Box (Lab 6 Standard) -->
+        <div class="calculator-box">
+            <h2 class="calc-title"><img src="../images/icons/calculator.svg" alt="Calculator Icon" style="vertical-align: text-bottom; width: 22px; height: 22px; margin-right: 8px;"> Hardware Order Quotation</h2>
+            <form id="calc-form" onsubmit="return false;">
+                
+                <!-- Model Selection Dropdown (Lab 6 Exercise 16/21) -->
+                <div class="form-group">
+                    <label for="model-select">1. Select Hardware Configuration / Model:</label>
+                    <select id="model-select">
+                        <option value="18500">TechZone Pro 16 (18,500 EGP) - Flagship</option>
+                        <option value="12200" selected>TechZone Air 14 (12,200 EGP) - Mid Tier</option>
+                        <option value="5500">Fast NVMe External Storage Drive 1TB (5,500 EGP) - Entry</option>
+                        <option value="1850">Developer Essentials Kit (1,850 EGP) - Accessories</option>
+                    </select>
+                </div>
+
+                <!-- Quantity Field (Lab 6 Exercise 22) -->
+                <div class="form-group">
+                    <label for="quantity-input">2. Enter Quantity (Units):</label>
+                    <input type="number" id="quantity-input" min="1" max="50" value="1" placeholder="e.g. 1 or 5">
+                </div>
+
+                <!-- Warranty Options Dropdown -->
+                <div class="form-group">
+                    <label for="warranty-select">3. Select Campus Care Support Tier:</label>
+                    <select id="warranty-select">
+                        <option value="0">Standard 1-Year Campus Warranty (Free)</option>
+                        <option value="450">Extended 2-Year Full Coverage (+450 EGP / unit)</option>
+                        <option value="850">Accidental Damage Protection (+850 EGP / unit)</option>
+                    </select>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="calc-btn-group">
+                    <button type="button" class="calc-btn" id="calc-btn">Calculate Total Price</button>
+                    <button type="button" class="calc-btn reset-btn" id="reset-btn">Reset Form</button>
+                </div>
+
+            </form>
+
+            <!-- Dynamic Result Box (populated by JS) -->
+            <div class="result-box" id="result-box">
+                <h3><img src="../images/icons/clipboard.svg" alt="Clipboard Icon" style="vertical-align: text-bottom; width: 18px; height: 18px; margin-right: 6px;"> Order Cost Breakdown:</h3>
+                <div class="result-item">
+                    <span>Selected Item:</span>
+                    <strong id="res-item">-</strong>
+                </div>
+                <div class="result-item">
+                    <span>Quantity:</span>
+                    <span id="res-qty">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Base Subtotal:</span>
+                    <span id="res-subtotal">-</span>
+                </div>
+                <div class="result-item" style="color: #059669;">
+                    <span>Student Volume Discount:</span>
+                    <strong id="res-discount">-</strong>
+                </div>
+                <div class="result-item">
+                    <span>Campus Support Fee:</span>
+                    <span id="res-warranty">-</span>
+                </div>
+                <div class="result-item total">
+                    <span>Final Estimated Total:</span>
+                    <span id="res-total">0.00 EGP</span>
+                </div>
+            </div>
+
+            <!-- Discount Rules Table (Direct Reference to Lab 6 Exercise 22) -->
+            <div class="rules-note">
+                <strong><img src="../images/icons/pin.svg" alt="Note Icon" style="vertical-align: text-bottom; width: 16px; height: 16px; margin-right: 4px;"> Academic Tiered Discount Rules (Lab 6 Exercise 22 Reference):</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hardware Price Tier</th>
+                            <th>Target Student Configuration</th>
+                            <th>Applied Discount Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Under 6,500 EGP</td>
+                            <td>Accessories & Storage Drives</td>
+                            <td><strong>10% Off</strong> Total</td>
+                        </tr>
+                        <tr>
+                            <td>6,500 to 12,500 EGP</td>
+                            <td>TechZone Air 14 Ultrabook</td>
+                            <td><strong>15% Off</strong> Total</td>
+                        </tr>
+                        <tr>
+                            <td>Over 12,500 EGP</td>
+                            <td>TechZone Pro 16 Flagship</td>
+                            <td><strong>20% Off</strong> Total</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="main-footer">
+        <p>© 2026 TechZone Computer Systems. Faculty of Science Academic Project.</p>
+        <div class="footer-links">
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About Us</a> |
+            <a href="products.html">Products</a> |
+            <a href="calculator.html">Price Calculator</a> |
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </footer>
+
+    <!-- Dedicated Page JavaScript (Requirement 7) -->
+    <script src="../js/calculator.js"></script>
+</body>
+</html>

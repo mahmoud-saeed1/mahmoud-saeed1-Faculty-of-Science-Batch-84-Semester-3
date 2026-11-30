@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="240" rx="16" fill="url(#grad)"/>
+  <circle cx="150" cy="120" r="50" fill="#3b82f6" opacity="0.3"/>
+  <circle cx="450" cy="120" r="60" fill="#10b981" opacity="0.2"/>
+  <text x="300" y="95" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">TechZone Engineering &amp; Support Team</text>
+  <text x="300" y="135" font-family="Arial, sans-serif" font-size="16" fill="#93c5fd" text-anchor="middle">Building Reliable Student &amp; Enterprise Tech Solutions</text>
+  <text x="300" y="175" font-family="Arial, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">Since 2024 • Cairo, Egypt</text>
+</svg>
