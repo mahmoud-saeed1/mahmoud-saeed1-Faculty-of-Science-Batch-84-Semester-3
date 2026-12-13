@@ -1,5 +1,6 @@
 package hotelreservationsystem;
 
+import java.io.InputStream;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -48,9 +49,9 @@ public class HotelReservationApp extends Application {
         titleLbl.getStyleClass().add("title-label");
 
         ImageView logoView = new ImageView();
-        try {
-            if (getClass().getResourceAsStream("hotel_logo.png") != null) {
-                Image logoImg = new Image(getClass().getResourceAsStream("hotel_logo.png"));
+        try (InputStream logoStream = getClass().getResourceAsStream("hotel_logo.png")) {
+            if (logoStream != null) {
+                Image logoImg = new Image(logoStream);
                 logoView.setImage(logoImg);
                 logoView.setFitWidth(220);
                 logoView.setFitHeight(95);
@@ -1235,36 +1236,39 @@ public class HotelReservationApp extends Application {
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(25));
 
-        Runnable refreshAction = () -> {
-            Connection conn = dbConn.DBConnection();
-            if (conn == null) {
-                return;
-            }
-            try {
-                vTotalRooms.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_rooms")));
-                vAvailRooms.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_rooms WHERE room_status = 'Available'")));
-                vOccRooms.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_rooms WHERE room_status = 'Occupied'")));
-                vGuests.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_guests")));
-                vRes.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_reservations")));
-                vRev.setText(String.format("%.2f", querySingleDouble(conn, "SELECT NVL(SUM(total_cost), 0) FROM hotel_reservations")));
-                vAvg.setText(String.format("%.2f", querySingleDouble(conn, "SELECT NVL(AVG(total_cost), 0) FROM hotel_reservations")));
-                vMax.setText(String.format("%.2f", querySingleDouble(conn, "SELECT NVL(MAX(price_per_night), 0) FROM hotel_rooms")));
-            } catch (Exception ex) {
-                showAlert(Alert.AlertType.ERROR, "Database Error", ex.getMessage());
-            } finally {
-                closeQuietly(conn);
-            }
-        };
+        loadStatistics(vTotalRooms, vAvailRooms, vOccRooms, vGuests, vRes, vRev, vAvg, vMax);
 
-        refreshAction.run();
-
-        btnRefresh.setOnAction((ActionEvent e) -> refreshAction.run());
+        btnRefresh.setOnAction((ActionEvent e) -> {
+            loadStatistics(vTotalRooms, vAvailRooms, vOccRooms, vGuests, vRes, vRev, vAvg, vMax);
+        });
         btnBack.setOnAction((ActionEvent e) -> showDashboardScene(stage));
 
         Scene scene = new Scene(root, 680, 540);
         applyStyle(scene);
         stage.setTitle("Hotel System - Reports & Statistics");
         stage.setScene(scene);
+    }
+
+    private void loadStatistics(Label vTotalRooms, Label vAvailRooms, Label vOccRooms,
+            Label vGuests, Label vRes, Label vRev, Label vAvg, Label vMax) {
+        Connection conn = dbConn.DBConnection();
+        if (conn == null) {
+            return;
+        }
+        try {
+            vTotalRooms.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_rooms")));
+            vAvailRooms.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_rooms WHERE room_status = 'Available'")));
+            vOccRooms.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_rooms WHERE room_status = 'Occupied'")));
+            vGuests.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_guests")));
+            vRes.setText(Integer.toString(querySingleInt(conn, "SELECT COUNT(*) FROM hotel_reservations")));
+            vRev.setText(String.format("%.2f", querySingleDouble(conn, "SELECT NVL(SUM(total_cost), 0) FROM hotel_reservations")));
+            vAvg.setText(String.format("%.2f", querySingleDouble(conn, "SELECT NVL(AVG(total_cost), 0) FROM hotel_reservations")));
+            vMax.setText(String.format("%.2f", querySingleDouble(conn, "SELECT NVL(MAX(price_per_night), 0) FROM hotel_rooms")));
+        } catch (Exception ex) {
+            showAlert(Alert.AlertType.ERROR, "Database Error", ex.getMessage());
+        } finally {
+            closeQuietly(conn);
+        }
     }
 
     // -------------------------------------------------------------------------
