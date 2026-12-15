@@ -1,0 +1,20 @@
+%% Flow B: Manage an existing booking (Tayyarti)
+flowchart TD
+  B0(["Start: user opens Manage My Trip"]) --> B1["Enter booking code and last name"]
+  B1 --> B2{"Booking found?"}
+  B2 -->|"No"| B3["Show error and a Help link"]
+  B3 --> B1
+  B2 -->|"Yes"| B4{"What does the user want?"}
+  B4 -->|"Change flight"| B5["Choose a new date"]
+  B5 --> B6["Show the fare difference"]
+  B6 --> B7["Pay the difference"]
+  B7 --> B8(["End: new ticket sent"])
+  B4 -->|"Cancel"| B9["Show the refund amount"]
+  B9 --> B10{"Confirm cancel?"}
+  B10 -->|"Yes"| B11(["End: refund started"])
+  B10 -->|"No"| B4
+  B4 -->|"Check-in"| B12{"Check-in open (within 24 hours)?"}
+  B12 -->|"Yes"| B13["Show boarding pass, works offline"]
+  B13 --> B14(["End: ready for the airport"])
+  B12 -->|"No"| B15["Show when check-in opens"]
+  B15 --> B16(["End: user waits"])

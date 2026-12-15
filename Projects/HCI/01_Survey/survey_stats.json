@@ -1,0 +1,343 @@
+{
+  "n": 43,
+  "age": [
+    [
+      "18-22",
+      21,
+      48.8
+    ],
+    [
+      "23-30",
+      11,
+      25.6
+    ],
+    [
+      "31-40",
+      7,
+      16.3
+    ],
+    [
+      "Over 40",
+      3,
+      7.0
+    ],
+    [
+      "Under 18",
+      1,
+      2.3
+    ]
+  ],
+  "occ": [
+    [
+      "University student",
+      24,
+      55.8
+    ],
+    [
+      "Employee",
+      11,
+      25.6
+    ],
+    [
+      "Business owner or freelancer",
+      5,
+      11.6
+    ],
+    [
+      "Other",
+      3,
+      7.0
+    ]
+  ],
+  "freq": [
+    [
+      "2-3",
+      19,
+      44.2
+    ],
+    [
+      "1",
+      12,
+      27.9
+    ],
+    [
+      "4 or more",
+      8,
+      18.6
+    ],
+    [
+      "0",
+      4,
+      9.3
+    ]
+  ],
+  "chan": [
+    [
+      "Travel agency website or app",
+      17,
+      39.5
+    ],
+    [
+      "Airline website or app",
+      14,
+      32.6
+    ],
+    [
+      "Offline travel agency",
+      9,
+      20.9
+    ],
+    [
+      "Other",
+      3,
+      7.0
+    ]
+  ],
+  "q5": [
+    [
+      "Extra fees appeared at the end",
+      26,
+      60.5
+    ],
+    [
+      "It was hard to find the cheapest day",
+      23,
+      53.5
+    ],
+    [
+      "Long passenger forms",
+      21,
+      48.8
+    ],
+    [
+      "The site was not in Arabic or I could not find the language switch",
+      18,
+      41.9
+    ],
+    [
+      "Too many ads and offers on the page",
+      16,
+      37.2
+    ],
+    [
+      "I was sent to another website",
+      14,
+      32.6
+    ],
+    [
+      "No news about delays or gate changes",
+      13,
+      30.2
+    ],
+    [
+      "My payment failed",
+      10,
+      23.3
+    ],
+    [
+      "None of these",
+      2,
+      4.7
+    ]
+  ],
+  "cal": [
+    [
+      "5",
+      19,
+      44.2
+    ],
+    [
+      "4",
+      14,
+      32.6
+    ],
+    [
+      "3",
+      7,
+      16.3
+    ],
+    [
+      "2",
+      2,
+      4.7
+    ],
+    [
+      "1",
+      1,
+      2.3
+    ]
+  ],
+  "cal_mean": 4.12,
+  "cal_top2": 76.7,
+  "alert": [
+    [
+      "Yes, both",
+      17,
+      39.5
+    ],
+    [
+      "Yes, by app notification",
+      11,
+      25.6
+    ],
+    [
+      "Yes, by SMS",
+      8,
+      18.6
+    ],
+    [
+      "No",
+      7,
+      16.3
+    ]
+  ],
+  "alert_yes": 83.7,
+  "lang": [
+    [
+      "Both, with an easy switch",
+      21,
+      48.8
+    ],
+    [
+      "Arabic",
+      12,
+      27.9
+    ],
+    [
+      "English",
+      10,
+      23.3
+    ]
+  ],
+  "lang_ar_or_both": 76.7,
+  "device": [
+    [
+      "Laptop or desktop",
+      17,
+      39.5
+    ],
+    [
+      "Android phone",
+      15,
+      34.9
+    ],
+    [
+      "iPhone",
+      9,
+      20.9
+    ],
+    [
+      "Tablet",
+      2,
+      4.7
+    ]
+  ],
+  "pax": [
+    [
+      "2",
+      15,
+      34.9
+    ],
+    [
+      "1",
+      13,
+      30.2
+    ],
+    [
+      "3-4",
+      11,
+      25.6
+    ],
+    [
+      "5 or more",
+      4,
+      9.3
+    ]
+  ],
+  "pax_3plus": 34.9,
+  "stress": [
+    [
+      "5",
+      6,
+      14.0
+    ],
+    [
+      "4",
+      15,
+      34.9
+    ],
+    [
+      "3",
+      13,
+      30.2
+    ],
+    [
+      "2",
+      7,
+      16.3
+    ],
+    [
+      "1",
+      2,
+      4.7
+    ]
+  ],
+  "stress_mean": 3.37,
+  "stress_top2": 48.8,
+  "persona1_group": {
+    "label": "Primary persona group: age 18-22, university students",
+    "n": 19,
+    "fees": 52.6,
+    "other": 47.4,
+    "lang": 36.8,
+    "forms": 31.6,
+    "delay": 10.5,
+    "cheap": 63.2,
+    "pay": 21.1,
+    "alert_yes": 78.9,
+    "cal_top2": 89.5,
+    "stress_top2": 42.1
+  },
+  "persona2_group": {
+    "label": "Secondary persona group: book for 3 or more passengers",
+    "n": 15,
+    "fees": 66.7,
+    "other": 6.7,
+    "lang": 46.7,
+    "forms": 73.3,
+    "delay": 33.3,
+    "cheap": 66.7,
+    "pay": 20.0,
+    "alert_yes": 86.7,
+    "cal_top2": 66.7,
+    "stress_top2": 53.3
+  },
+  "comments": [
+    "Fine, but support is slow when something goes wrong.",
+    "Price changed at the last step so I closed the page.",
+    "Payment failed twice then worked, I was scared of a double charge.",
+    "I clicked book and it opened another site, had to start again.",
+    "Card declined and I did not know if the money was taken.",
+    "Please make Arabic full, not half translated.",
+    "Typing 4 passports again and again is exhausting.",
+    "The gate changed and I only knew from the screen.",
+    "I hate when the site sends me to the airline to finish.",
+    "Too many banners, I could not find the search box.",
+    "A calendar with prices saved me 1200 EGP once.",
+    "I check dates one by one, it takes an hour.",
+    "Why do I enter the same data every time?",
+    "Simple and fast is all I need.",
+    "محتاج الموقع يفتكر بيانات العيلة",
+    "My mother cannot book alone because it is English only.",
+    "ابغى الموقع بالعربي وبدون ما ادور على اللغة",
+    "Seat selection should not be ticked by default.",
+    "Show the cheapest day on the first screen please.",
+    "Hope it supports Meeza or wallets.",
+    "SMS is better than app for me, internet is weak at the airport.",
+    "They add bag and seat fees only after I type my passport data.",
+    "Language button is hidden in the footer on some sites.",
+    "The cheap ticket is never cheap, extras are always ticked.",
+    "Nobody told me about the delay until I reached the airport.",
+    "Offers popups everywhere."
+  ]
+}

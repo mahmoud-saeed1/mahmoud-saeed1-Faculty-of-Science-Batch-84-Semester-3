@@ -1,0 +1,28 @@
+%% Flow A: Book a flight (Tayyarti)
+flowchart TD
+  A0(["Start: user opens Tayyarti"]) --> A1["Enter route and dates"]
+  A1 --> A2{"Flexible dates?"}
+  A2 -->|"Yes"| A3["Open price calendar"]
+  A3 --> A4["Pick the cheapest day"]
+  A2 -->|"No"| A5["Use the fixed dates"]
+  A4 --> A6["See flight results with total price"]
+  A5 --> A6
+  A6 --> A7{"Any flights found?"}
+  A7 -->|"No"| A8["Suggest nearby dates or airports"]
+  A8 --> A6
+  A7 -->|"Yes"| A9["Pick a flight"]
+  A9 --> A10{"Logged in?"}
+  A10 -->|"Yes"| A11["Autofill saved passengers"]
+  A10 -->|"No"| A12["Continue as guest with a short form"]
+  A11 --> A13["Optional extras: seat, baggage, meals (nothing pre-selected)"]
+  A12 --> A13
+  A13 --> A14["Review total price"]
+  A14 --> A15["Choose payment method and pay"]
+  A15 --> A16{"Payment accepted?"}
+  A16 -->|"Yes"| A17["Booking confirmation and e-ticket"]
+  A17 --> A18["Alerts for delays and gate changes"]
+  A18 --> A19(["End: booking complete"])
+  A16 -->|"No"| A20["Show the clear reason for the failure"]
+  A20 --> A21{"Retry in 15 minutes hold?"}
+  A21 -->|"Yes, same or other method"| A15
+  A21 -->|"Hold expired"| A6
